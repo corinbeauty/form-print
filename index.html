@@ -335,6 +335,29 @@
         #form2 .sig-title { height: 26px; line-height: 14px; padding: 6px 0; font-size: 13px; }
         #form2 .sig-input { font-size: 18px !important; }
 
+        /* ======================================================== */
+        /* 表單 9: 補發/補扣費用申請表專用樣式 */
+        /* ======================================================== */
+        #form9 .header { position: relative; text-align: center; margin-bottom: 10px; z-index: 1; }
+        #form9 .header img { position: absolute; left: 0; top: -5px; height: 55px; }
+        #form9 .header h1 { font-size: 26px; font-weight: 900; letter-spacing: 2px; margin-bottom: 5px; }
+        #form9 .header h2 { font-size: 20px; font-weight: bold; letter-spacing: 3px; }
+        #form9 .info-block { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; font-size: 15px; font-weight: bold; z-index: 1; }
+        #form9 .dept-radio-group { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+        #form9 .dept-radio-group label { display: flex; align-items: center; cursor: pointer; font-weight: normal; }
+        #form9 .double-frame { border: 1.5px solid #000; padding: 2px; margin-bottom: 14px; z-index: 1; background-color: transparent; }
+        #form9 .double-frame:last-of-type { margin-bottom: 0; }
+        #form9 .f9-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+        #form9 .f9-table td, #form9 .f9-table th { border: 1px solid #000; padding: 6px; vertical-align: middle; font-size: 15px; text-align: center; }
+        #form9 .f9-table.no-top-border td { border-top: none; }
+        #form9 .f9-gray-header { background-color: #e6e6e6; font-weight: bold; letter-spacing: 2px; padding: 6px !important; }
+        #form9 .f9-textarea { width: 100%; height: 215px; display: block; resize: none; padding: 8px 10px; font-size: 15px; line-height: 1.6; background-color: transparent; border: none; outline: none; text-align: left; }
+        #form9 .f9-sig-input { width: 100%; height: 68px; text-align: center; font-size: 24px; font-weight: bold; background-color: transparent; border: none; }
+        #form9 .f9-sig-input:focus { border-bottom: 1px dashed #333; outline: none; }
+        #form9 .f9-decision-group { display: flex; justify-content: center; align-items: center; gap: 36px; font-size: 16px; }
+        #form9 .f9-decision-group label { display: flex; align-items: center; cursor: pointer; }
+        #form9 .f9-footer { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-top: 6px; z-index: 1; }
+
         /* 列印與全螢幕截圖防護樣式 */
         @media print {
             body { background-color: white; padding: 0; display: block; }
@@ -360,6 +383,7 @@
         <button id="btn-form6" onclick="switchTab('form6')">重大傷病慰問金</button>
         <button id="btn-form7" onclick="switchTab('form7')">子女獎學金</button>
         <button id="btn-form8" onclick="switchTab('form8')">敬老津貼</button>
+        <button id="btn-form9" onclick="switchTab('form9')">補發補扣單</button>
         <span style="color: #ffd700; font-size: 14px; margin-left: 10px;">💡 縮放至全版面可視即可截圖</span>
     </div>
 
@@ -791,48 +815,135 @@
         </div>
     </div>
 
-    <!-- 表單 8: 敬老津貼 -->
-    <div id="form8" class="form-page">
+    <!-- ======================================================== -->
+    <!-- 表單 9: 補發/補扣費用申請表 -->
+    <!-- ======================================================== -->
+    <div id="form9" class="form-page">
         <div class="a4-paper">
             <img src="手舞足道.png" alt="watermark" class="watermark" onerror="this.style.display='none'">
-            <div class="f-header">
+            <div class="header">
                 <img src="手舞足道.png" alt="Logo" onerror="this.style.display='none'">
                 <h1>手舞足道休閒餐旅事業集團</h1>
-                <h2>休閒事業部師傅員工福利關懷申請明細表暨簽收單</h2>
-                <h3>(敬老津貼)</h3>
+                <h2>補發/補扣費用申請表</h2>
             </div>
-            <div class="f-info">
-                <div>店別：<input type="text" class="input-underline" style="width: 80px;"></div>
-                <div>發放月份：<input type="text" id="fill-year-8" class="input-underline" style="width: 40px;"> 年 <input type="text" id="fill-month-8" class="input-underline" style="width: 30px;"> 月</div>
+
+            <div class="info-block">
+                <div class="dept-radio-group">
+                    <span>事業處：</span>
+                    <label><input type="radio" name="bg-form9"> 休閒事業處</label>
+                    <label><input type="radio" name="bg-form9"> 美體事業處</label>
+                    <label><input type="radio" name="bg-form9"> 餐飲事業處</label>
+                    <label><input type="radio" name="bg-form9"> 總管理處</label>
+                </div>
+                <div>
+                    <span>單位/部門：</span>
+                    <input type="text" class="input-underline" style="width: 140px; font-weight: bold;">
+                </div>
             </div>
-            <table class="detail-table" style="flex-grow: 0;">
-                <colgroup><col style="width: 14%;"><col style="width: 16%;"><col style="width: 14%;"><col style="width: 16%;"><col style="width: 12%;"><col style="width: 14%;"><col style="width: 14%;"></colgroup>
-                <thead>
-                    <tr>
-                        <th>師傅/員工<br>姓名</th>
-                        <th>本人<br>出生日期</th>
-                        <th>父、母姓名</th>
-                        <th>父、母<br>出生日期</th>
-                        <th>申請金額</th>
-                        <th>簽名<br>(正楷簽名)</th>
-                        <th>簽收日期</th>
-                    </tr>
-                </thead>
-                <tbody id="tb-form8"></tbody>
-            </table>
-            <div class="f3-remarks">
-                <p>【備註】</p>
-                <p>1、符合條件：服務年資滿 1 年(含)以上，且本人或其父母年齡 65 歲(含)以上者(夫妻同為集團人員者，其父母之敬老津貼以報領一份為限)</p>
-                <p>2、津貼金額：$600 元</p>
-                <p>3、申請期間：<span class="text-red">每年 9 月 15 日以前提出申請</span></p>
-                <p>4、發放期間：<span class="text-red">每年 10 月重陽節前 (發放當日仍在職者)</span></p>
-                <p>5、發放方式：各門店月例會時統一頒發</p>
-                <p>6、申請發放流程：</p>
-                <p class="indent">(1) 期限內提交經審核之申請單、申請明細表及所需附件上傳至各店日誌群組(申請相簿)</p>
-                <p class="indent">(2) 總部將核准申請單上傳各店日誌群組(核准相簿)</p>
-                <p class="indent">(3) 各店依核准申請單於發放期間發放並請人員簽收</p>
-                <p class="indent">(4) 各店上傳簽收單至各店日誌群組(核准相簿)</p>
-                <p class="indent">(5) 總部進行覆查及統計</p>
+
+            <!-- 上半部表格：申請人資料與異常事項說明 -->
+            <div class="double-frame">
+                <table class="f9-table">
+                    <colgroup>
+                        <col style="width: 16%;">
+                        <col style="width: 17%;">
+                        <col style="width: 16%;">
+                        <col style="width: 17%;">
+                        <col style="width: 16%;">
+                        <col style="width: 18%;">
+                    </colgroup>
+                    <tbody>
+                        <tr style="height: 32px;">
+                            <td rowspan="2" class="text-center">員工姓名</td>
+                            <td rowspan="2" style="padding: 0;"><input type="text" class="full-width" style="height: 100%; font-size: 16px;"></td>
+                            <td class="text-center">員工編號</td>
+                            <td style="padding: 0;"><input type="text" class="full-width" style="height: 100%; font-size: 15px;"></td>
+                            <td rowspan="2" class="text-center">申請日期</td>
+                            <td rowspan="2" style="padding: 0;"><input type="text" id="fill-date-9" class="full-width" style="height: 100%; font-size: 15px;"></td>
+                        </tr>
+                        <tr style="height: 32px;">
+                            <td class="text-center">職稱</td>
+                            <td style="padding: 0;"><input type="text" class="full-width" style="height: 100%; font-size: 15px;"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" class="f9-gray-header">異常事項說明</td>
+                        </tr>
+                        <tr>
+                            <td colspan="6" style="padding: 0;">
+                                <textarea class="f9-textarea"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="text-center">申請主管</td>
+                            <td colspan="2" style="padding: 0;"><input type="text" class="f9-sig-input"></td>
+                            <td class="text-center">總監審核</td>
+                            <td colspan="2" style="padding: 0;"><input type="text" class="f9-sig-input"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 下半部表格：人資查核與核定簽核 -->
+            <div class="double-frame">
+                <table class="f9-table">
+                    <colgroup>
+                        <col style="width: 17%;">
+                        <col style="width: 83%;">
+                    </colgroup>
+                    <tbody>
+                        <tr>
+                            <td colspan="2" class="text-center" style="padding: 7px;">查核內容說明（人資檢核，請勿填寫）</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="padding: 0;">
+                                <textarea class="f9-textarea" style="height: 205px;"></textarea>
+                            </td>
+                        </tr>
+                        <tr style="height: 46px;">
+                            <td class="text-center">核定決議</td>
+                            <td>
+                                <div class="f9-decision-group">
+                                    <label><input type="radio" name="decision-form9"> 補發</label>
+                                    <label><input type="radio" name="decision-form9"> 補扣</label>
+                                    <label><input type="radio" name="decision-form9"> 不予通過</label>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="f9-table no-top-border">
+                    <colgroup>
+                        <col style="width: 25%;">
+                        <col style="width: 25%;">
+                        <col style="width: 25%;">
+                        <col style="width: 25%;">
+                    </colgroup>
+                    <tbody>
+                        <tr style="height: 46px;">
+                            <td class="text-center">補發/補扣金額</td>
+                            <td style="padding: 0;"><input type="text" class="full-width" style="height: 100%; font-size: 16px;"></td>
+                            <td class="text-center">補發/補扣日期</td>
+                            <td style="padding: 0;"><input type="text" class="full-width" style="height: 100%; font-size: 16px;"></td>
+                        </tr>
+                        <tr style="height: 32px;">
+                            <td class="text-center">檢核人員</td>
+                            <td class="text-center">人資長</td>
+                            <td class="text-center">副處長</td>
+                            <td class="text-center">處長</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 0;"><input type="text" class="f9-sig-input" style="height: 76px;"></td>
+                            <td style="padding: 0;"><input type="text" class="f9-sig-input" style="height: 76px;"></td>
+                            <td style="padding: 0;"><input type="text" class="f9-sig-input" style="height: 76px;"></td>
+                            <td style="padding: 0;"><input type="text" class="f9-sig-input" style="height: 76px;"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="f9-footer">
+                <span>收件截止日：每月 15 號 17:00 前，逾期則遞延次月處理</span>
+                <span style="font-family: Arial, sans-serif;">HR-2026-06-01</span>
             </div>
         </div>
     </div>
@@ -971,6 +1082,12 @@
                 document.getElementById(`fill-year-${id}`).value = nextMonthTwYear;
                 document.getElementById(`fill-month-${id}`).value = nextMonth;
             });
+
+            // 表單 9 申請日期自動帶入西元格式 (YYYY/MM/DD)
+            const yyyy = today.getFullYear();
+            const mm = String(month).padStart(2, '0');
+            const dd = String(day).padStart(2, '0');
+            document.getElementById('fill-date-9').value = `${yyyy}/${mm}/${dd}`;
         });
     </script>
 </body>
